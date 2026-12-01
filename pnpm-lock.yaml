@@ -201,8 +201,8 @@ importers:
         specifier: ^5.3.2
         version: 5.3.3
       undici:
-        specifier: ^6.19.2
-        version: 6.19.2
+        specifier: ^6.29.1
+        version: 6.29.1
       uri-js:
         specifier: ^4.4.1
         version: 4.4.1
@@ -10786,8 +10786,8 @@ packages:
   undici-types@5.26.5:
     resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
 
-  undici@6.19.2:
-    resolution: {integrity: sha512-JfjKqIauur3Q6biAtHJ564e3bWa8VvT+7cSiOJHFbX4Erv6CLGDpg8z+Fmg/1OI/47RA+GI2QZaF48SSaLvyBA==}
+  undici@6.29.1:
+    resolution: {integrity: sha512-EvRlUt/QqAEvXdQeRMYUfwOQsfzpDztykrG2owGEE/rBOBoYv9uF39ZzsNDh4lTFHhTr2XOZjKkYgueD12ZmGA==}
     engines: {node: '>=18.17'}
 
   unicode-trie@2.0.0:
@@ -23536,7 +23536,7 @@ snapshots:
 
   undici-types@5.26.5: {}
 
-  undici@6.19.2: {}
+  undici@6.29.1: {}
 
   unicode-trie@2.0.0:
     dependencies:

@@ -1,4 +1,4 @@
-import { Dispatcher, ProxyAgent, EnvHttpProxyAgent } from "undici";
+import { Dispatcher, ProxyAgent, EnvHttpProxyAgent, fetch as undiciFetch } from "undici";
 import { parse as uriParse } from "uri-js";
 import { isBrowser } from "../env";
 import { getLogger } from "../logger";
@@ -13,10 +13,7 @@ export type ProxyConfig =
 
 const logger = getLogger("Proxy");
 
-export function createProxyForUrl(url: string, configs: ProxyConfig[]): Dispatcher | null {
-  if (isBrowser) {
-    return null;
-  }
+function createProxyForUrl(url: string, configs: ProxyConfig[]): Dispatcher | null {
   const { host } = uriParse(url);
   if (!host) {
     return null;
@@ -37,4 +34,22 @@ export function createProxyForUrl(url: string, configs: ProxyConfig[]): Dispatch
     }
   }
   return null;
+}
+
+export function createProxyOptions(url: string, configs: ProxyConfig[]) {
+  if (isBrowser) {
+    return {};
+  }
+  const dispatcher = createProxyForUrl(url, configs);
+  if (!dispatcher) {
+    return {};
+  }
+
+  // Node's Undici 8+ fetch uses callbacks that the bundled Undici 6 dispatcher cannot handle.
+  const undiciMajor = Number(process.versions["undici"]?.split(".")[0]);
+  return {
+    dispatcher,
+    // openapi-fetch 0.7 passes a URL string and RequestInit to this hook.
+    fetch: undiciMajor >= 8 ? (undiciFetch as typeof globalThis.fetch) : undefined,
+  };
 }
