@@ -10,7 +10,7 @@ import deepEqual from "deep-equal";
 import { v4 as uuid } from "uuid";
 import { name as agentName, version as agentVersion } from "../package.json";
 import { isBrowser } from "./env";
-import { ProxyConfig, createProxyForUrl } from "./http/proxy";
+import { ProxyConfig, createProxyOptions } from "./http/proxy";
 import { getLogger } from "./logger";
 import { isBlank } from "./utils/string";
 
@@ -46,9 +46,7 @@ export class AnonymousUsageLogger {
     }
     this.api = createClient<CloudApi>({
       baseUrl: endpoint,
-      /** dispatcher do not exist in {@link RequestInit} in browser env. */
-      /* @ts-expect-error TS-2353 */
-      dispatcher: createProxyForUrl(endpoint, proxyConfigs),
+      ...createProxyOptions(endpoint, proxyConfigs),
     });
 
     if (typeof this.dataStore.data["anonymousId"] === "string") {

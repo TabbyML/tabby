@@ -13,7 +13,7 @@ import deepEqual from "deep-equal";
 import * as semver from "semver";
 import { name as agentName, version as agentVersion } from "../../package.json";
 import { isBrowser } from "../env";
-import { createProxyForUrl } from "./proxy";
+import { createProxyOptions } from "./proxy";
 import { getLogger } from "../logger";
 import { isBlank } from "../utils/string";
 import { readChatStream } from "./stream";
@@ -177,9 +177,7 @@ export class TabbyApiClient extends EventEmitter {
           "User-Agent": this.userAgentString,
           ...config.server.requestHeaders,
         },
-        /** dispatcher do not exist in {@link RequestInit} in browser env. */
-        /* @ts-expect-error TS-2353 */
-        dispatcher: createProxyForUrl(endpoint, proxyConfigs),
+        ...createProxyOptions(endpoint, proxyConfigs),
       });
     }
     await this.healthCheck();
