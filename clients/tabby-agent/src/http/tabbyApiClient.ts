@@ -107,7 +107,9 @@ export class TabbyApiClient extends EventEmitter {
     const tabbyPluginName = clientInfo?.tabbyPlugin?.name;
     const tabbyPluginVersion = clientInfo?.tabbyPlugin?.version;
     const tabbyPluginInfo = tabbyPluginName ? `${tabbyPluginName}/${tabbyPluginVersion}` : "";
-    return `${envInfo} ${tabbyAgentInfo} ${ideInfo} ${tabbyPluginInfo}`.trim();
+    return `${envInfo} ${tabbyAgentInfo} ${ideInfo} ${tabbyPluginInfo}`
+      .replace(/[\r\n]+/g, " ")
+      .trim();
   }
 
   private createTimeOutAbortSignal(): AbortSignal {
