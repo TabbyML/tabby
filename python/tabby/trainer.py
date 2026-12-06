@@ -169,7 +169,9 @@ def train(args: TrainLoraArguments):
         # The two files above have a different name depending on how they were saved, but are actually the same.
         if os.path.exists(checkpoint_name):
             print(f"Restarting from {checkpoint_name}")
-            adapters_weights = torch.load(checkpoint_name)
+            adapters_weights = torch.load(
+                checkpoint_name, map_location="cpu", weights_only=True
+            )
             model = peft.set_peft_model_state_dict(model, adapters_weights)
         else:
             print(f"Checkpoint {checkpoint_name} not found")
